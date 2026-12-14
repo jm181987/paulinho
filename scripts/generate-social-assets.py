@@ -27,9 +27,7 @@ draw.rectangle((714,0,724,629), fill=red)
 draw.rounded_rectangle((48,52,673,319), radius=22, fill="white")
 brand = ImageOps.contain(logo, (578,235), Image.Resampling.LANCZOS)
 share.paste(brand, (48+(625-brand.width)//2, 52+(267-brand.height)//2))
-font_dir = Path("/usr/share/fonts/ttf-dejavu")
-if not font_dir.exists():
-    font_dir = Path("/usr/share/fonts/truetype/dejavu")
+font_dir = next(p for p in Path("/usr/share/fonts").rglob("DejaVuSans-Bold.ttf")).parent
 bold = str(font_dir / "DejaVuSans-Bold.ttf")
 regular = str(font_dir / "DejaVuSans.ttf")
 draw.text((48,350), "SONIDO AUTOMOTIVO", font=ImageFont.truetype(bold,42), fill="white")
