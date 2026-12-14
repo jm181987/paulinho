@@ -1,0 +1,1249 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Paulinho AutoSom — tienda y distribuidora de sonido automotivo en Rivera, Uruguay. Amplificadores, parlantes, radios, iluminación LED e instalaciones a medida." />
+<link rel="icon" href="data:," />
+<title>Paulinho AutoSom — Sonido automotivo en Rivera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f4f5f8; --surface:#ffffff; --ink:#0b1226; --muted:#4c5570;
+    --navy:#0a1c52; --navy-2:#071238; --red:#e8261c; --red-dark:#c2130b;
+    --line:#dde1ec; --chip:#eef0f7; --wa:#1faa55;
+    --shadow:0 14px 34px rgba(7,18,56,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#070a16; --surface:#10162a; --ink:#f2f4fb; --muted:#a7b0c9;
+      --line:#232c4a; --chip:#171f3a; --shadow:0 14px 34px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:clip}
+  :focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:clamp(16px,15px + .18vw,17px); line-height:1.55;
+    overflow-x:clip; -webkit-text-size-adjust:100%;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  h1,h2,h3{font-family:"Barlow Condensed","Barlow",sans-serif;text-transform:uppercase;line-height:1.02;margin:0;letter-spacing:.01em;text-wrap:balance;overflow-wrap:break-word}
+  .wrap{width:min(1180px,calc(100% - clamp(32px,6vw,64px)));margin-inline:auto}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:40;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex;align-items:center;gap:18px;padding:10px 0}
+  .logo{background:#fff;border-radius:10px;padding:4px 10px;line-height:0;flex:none;box-shadow:0 4px 16px rgba(7,18,56,.28),0 0 0 1px rgba(232,38,28,.25)}
+  .logo img{height:48px;width:auto}
+  nav{display:flex;gap:4px;margin-left:auto}
+  nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px;color:var(--muted)}
+  nav a:hover{color:var(--ink);background:var(--chip)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:48px;padding:12px 22px;border-radius:12px;border:0;cursor:pointer;
+    font:inherit;font-weight:700;font-size:16px;text-decoration:none;text-align:center;
+    transition:transform .15s ease,background .15s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn svg{width:20px;height:20px;flex:none}
+  .btn-wa{background:var(--wa);color:#fff}
+  .btn-wa:hover{background:#178a45}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{background:var(--red-dark)}
+  .btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
+  .btn-ghost:hover{border-color:#fff}
+  .bar .btn{min-height:44px;padding:9px 18px;font-size:15px}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;background:var(--navy-2);color:#fff;overflow:hidden}
+  .hero-media{position:absolute;inset:0}
+  .hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 38%}
+  .hero-media::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(92deg,rgba(5,10,36,.94) 0%,rgba(5,10,36,.82) 46%,rgba(5,10,36,.28) 78%,rgba(5,10,36,.45) 100%)}
+  .hero-inner{position:relative;padding:clamp(48px,8vw,76px) 0 clamp(56px,8vw,84px);max-width:640px}
+  .place{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;
+    letter-spacing:.14em;text-transform:uppercase;color:#ffb3ae;margin:0 0 16px}
+  .place::before{content:"";width:26px;height:3px;background:var(--red);border-radius:2px}
+  .hero h1{font-size:clamp(34px,11vw,92px);font-weight:700}
+  .hero h1 .red{color:var(--red)}
+  .hero p.lead{font-size:clamp(18px,2.4vw,21px);color:#d7ddf2;margin:20px 0 30px;max-width:34em}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px clamp(14px,3vw,34px);margin-top:clamp(30px,5vw,44px);padding-top:24px;border-top:1px solid rgba(255,255,255,.22)}
+  .hero-stats div{min-width:0}
+  .hero-stats strong{display:block;font-family:"Barlow Condensed",sans-serif;font-size:clamp(25px,4vw,30px);line-height:1}
+  .hero-stats span{font-size:clamp(12.5px,2.6vw,14px);color:#b9c3e2;line-height:1.35;display:block;margin-top:4px}
+
+  /* ---------- Sections ---------- */
+  section{padding:clamp(52px,8vw,72px) 0}
+  .sec-head{max-width:680px;margin-bottom:36px}
+  .sec-head h2{font-size:clamp(38px,5.5vw,56px);font-weight:700}
+  .sec-head h2 .red{color:var(--red)}
+  .sec-head p{color:var(--muted);margin:12px 0 0;font-size:18px}
+
+  /* ---------- Sorteo ---------- */
+  .sorteo{padding:0}
+  .sorteo-card{
+    margin-top:-44px;position:relative;z-index:5;background:var(--surface);
+    border-radius:22px;box-shadow:var(--shadow);overflow:hidden;
+    display:grid;grid-template-columns:300px 1fr;border:1px solid var(--line);
+  }
+  .sorteo-card>img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+  .sorteo-body{padding:34px 38px}
+  .tag{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:13px;
+    letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+  .sorteo-body h2{font-size:clamp(34px,4.5vw,48px);font-weight:700}
+  .sorteo-body p{color:var(--muted);margin:12px 0 0;max-width:38em}
+  .countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0;max-width:430px}
+  .countdown div{background:var(--navy);color:#fff;border-radius:12px;min-width:0;padding:10px 6px;text-align:center}
+  .countdown strong{display:block;font-family:"Barlow Condensed",sans-serif;font-size:clamp(27px,6vw,34px);line-height:1}
+  .countdown span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#aebbe0}
+  .sorteo-note{font-size:15px}
+
+  /* ---------- Productos ---------- */
+  .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+  .filters button{
+    font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:9px 20px;
+    border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;
+  }
+  .filters button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(16px,2.5vw,22px)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+  .card[hidden]{display:none}
+  .card figure{margin:0;cursor:zoom-in}
+  .card figure img{width:100%;aspect-ratio:4/3.4;object-fit:cover}
+  .card-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .card h3{font-size:27px;font-weight:600}
+  .card p{margin:0;color:var(--muted);font-size:16px;flex:1}
+  .ask{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;margin-top:10px;
+    font-weight:700;font-size:15px;color:var(--wa);text-decoration:none;padding:8px 2px;min-height:40px}
+  .ask svg{width:18px;height:18px}
+  .ask:hover{text-decoration:underline}
+
+  /* ---------- Trabajos ---------- */
+  .trabajos{background:var(--navy-2);color:#fff}
+  .trabajos .sec-head p{color:#b9c3e2}
+  .work-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:clamp(16px,2.5vw,22px)}
+  .work{position:relative;border-radius:18px;overflow:hidden;min-height:clamp(340px,42vw,420px);cursor:zoom-in;margin:0}
+  .work img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .work figcaption{position:absolute;inset:auto 0 0 0;padding:56px 24px 22px;
+    background:linear-gradient(transparent,rgba(4,8,28,.92))}
+  .work h3{font-size:30px;font-weight:600}
+  .work p{margin:6px 0 0;color:#cdd6f2;font-size:15.5px}
+
+  /* ---------- Marcas ---------- */
+  .brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,165px),1fr));gap:12px}
+  .brands span{
+    font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:clamp(19px,2.6vw,22px);letter-spacing:.02em;
+    text-transform:uppercase;background:var(--surface);border:1px solid var(--line);
+    border-radius:12px;padding:12px 14px;text-align:center;display:flex;align-items:center;justify-content:center;min-height:56px;
+  }
+
+  /* ---------- Contacto / footer ---------- */
+  .contact{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 70%);color:#fff;text-align:center}
+  .contact h2{font-size:clamp(40px,6vw,62px);font-weight:700}
+  .contact h2 .red{color:#ff5a51}
+  .contact p{color:#c3cdee;max-width:36em;margin:16px auto 32px;font-size:18px}
+  .contact-ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .contact .phone{margin-top:26px;font-size:16px;color:#aebbe0}
+  .contact .phone a{color:#fff;font-weight:700;text-decoration:none;padding:8px 4px;display:inline-block}
+  footer{padding:34px 0 110px;border-top:1px solid var(--line)}
+  .foot{display:flex;flex-wrap:wrap;align-items:center;gap:18px 30px}
+  .foot p{margin:0;color:var(--muted);font-size:15px}
+  .foot-links{margin-left:auto;display:flex;gap:6px}
+  .foot-links a{font-weight:600;font-size:15px;text-decoration:none;color:var(--muted);padding:10px 12px;border-radius:8px}
+  .foot-links a:hover{color:var(--ink);background:var(--chip)}
+
+
+  /* ---------- Tienda ---------- */
+  .tienda{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .shop-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px;align-items:center}
+  .shop-filters button{
+    font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:9px 20px;
+    border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--muted);cursor:pointer;
+  }
+  .shop-filters button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .shop-filters .cart-open{
+    margin-left:auto;background:var(--navy);border-color:var(--navy);color:#fff;
+    display:inline-flex;align-items:center;gap:8px;font-weight:700;
+  }
+  .shop-filters .cart-open svg{width:19px;height:19px}
+  .shop-filters .cart-open .count{
+    background:var(--red);color:#fff;border-radius:999px;min-width:24px;height:24px;
+    display:inline-flex;align-items:center;justify-content:center;font-size:13.5px;padding:0 6px;
+  }
+  .shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.5vw,22px)}
+  .shop-card{
+    background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    display:flex;flex-direction:column;animation:shopIn .4s ease both;
+  }
+  @keyframes shopIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .shop-card figure{margin:0;position:relative;cursor:zoom-in}
+  .shop-card figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .shop-badge{
+    position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-weight:700;
+    font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;padding:4px 11px;border-radius:999px;
+  }
+  .shop-badge.nuevo{background:var(--navy)}
+  .shop-badge.top{background:var(--wa)}
+  .shop-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .shop-brand{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+  .shop-card h3{font-size:25px;font-weight:600}
+  .shop-card p{margin:0;color:var(--muted);font-size:15.5px;flex:1}
+  .shop-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-top:12px}
+  .shop-price strong{font-family:"Barlow Condensed",sans-serif;font-size:32px;line-height:1;font-weight:700;white-space:nowrap}
+  .shop-price s{color:var(--muted);font-size:16px}
+  .btn-add{
+    margin-top:12px;width:100%;min-height:48px;border:0;border-radius:12px;cursor:pointer;
+    background:var(--red);color:#fff;font:inherit;font-weight:700;font-size:16px;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    transition:background .15s ease,transform .15s ease;
+  }
+  .btn-add:hover{background:var(--red-dark)}
+  .btn-add:active{transform:scale(.98)}
+  .btn-add.added{background:var(--wa)}
+  .btn-add svg{width:19px;height:19px}
+  .shop-note{color:var(--muted);font-size:14.5px;margin:26px 0 0}
+
+  /* Carrito flotante */
+  .cart-fab{
+    position:fixed;right:18px;z-index:60;border:0;cursor:pointer;
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    display:none;align-items:center;gap:10px;min-height:56px;padding:12px 20px;
+    border-radius:999px;background:var(--navy);color:#fff;font:inherit;font-weight:700;font-size:16px;
+    box-shadow:0 16px 38px rgba(7,18,56,.4);
+  }
+  .cart-fab.show{display:inline-flex;animation:fabIn .35s ease both}
+  @keyframes fabIn{from{opacity:0;transform:translateY(90px)}to{opacity:1;transform:none}}
+  .cart-fab svg{width:22px;height:22px}
+  .cart-fab .count{
+    background:var(--red);border-radius:999px;min-width:26px;height:26px;padding:0 7px;
+    display:inline-flex;align-items:center;justify-content:center;font-size:14px;
+  }
+  .cart-fab .count.pulse{animation:cartPulse .45s ease}
+  @keyframes cartPulse{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+
+  /* Panel del carrito */
+  dialog.cart-drawer{
+    border:0;padding:0;margin:0 0 0 auto;position:fixed;inset:0 0 0 auto;
+    width:min(430px,94vw);height:100dvh;max-height:100dvh;
+    background:var(--surface);color:var(--ink);
+    box-shadow:-24px 0 60px rgba(3,6,20,.35);
+  }
+  dialog.cart-drawer::backdrop{background:rgba(3,6,20,.62)}
+  dialog.cart-drawer[open]{animation:drawerIn .32s ease both}
+  @keyframes drawerIn{from{transform:translateX(60px);opacity:.4}to{transform:none;opacity:1}}
+  .cart-inner{display:flex;flex-direction:column;height:100%}
+  .cart-head{display:flex;align-items:center;gap:12px;padding:20px 22px;border-bottom:1px solid var(--line)}
+  .cart-head h3{font-size:30px;font-weight:700;flex:1}
+  .cart-close{
+    width:44px;height:44px;border-radius:50%;border:1px solid var(--line);cursor:pointer;
+    background:var(--chip);color:var(--ink);font-size:18px;line-height:1;flex:none;
+  }
+  .cart-items{flex:1;overflow-y:auto;padding:8px 22px}
+  .cart-item{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .cart-item img{width:68px;height:68px;object-fit:cover;border-radius:12px;flex:none}
+  .cart-item-info{flex:1;min-width:0}
+  .cart-item-info h4{margin:0;font-size:16.5px;line-height:1.3}
+  .cart-item-info .unit{color:var(--muted);font-size:14px;margin:2px 0 0}
+  .cart-item-row{display:flex;align-items:center;gap:12px;margin-top:10px}
+  .qty{display:inline-flex;align-items:center;gap:2px;border:1.5px solid var(--line);border-radius:999px;padding:2px}
+  .qty button{
+    width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;background:var(--chip);
+    color:var(--ink);font:inherit;font-weight:700;font-size:18px;line-height:1;
+  }
+  .qty span{min-width:30px;text-align:center;font-weight:700}
+  .cart-item .line-total{margin-left:auto;font-family:"Barlow Condensed",sans-serif;font-size:23px;font-weight:700;white-space:nowrap}
+  .cart-remove{
+    align-self:flex-start;border:0;background:transparent;cursor:pointer;color:var(--muted);
+    font-size:19px;line-height:1;padding:8px 4px;flex:none;
+  }
+  .cart-remove:hover{color:var(--red)}
+  .cart-empty{text-align:center;color:var(--muted);padding:56px 10px}
+  .cart-empty p{margin:0 0 22px;font-size:17px}
+  .cart-foot{border-top:1px solid var(--line);padding:20px 22px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .cart-total{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+  .cart-total span{font-weight:600;color:var(--muted)}
+  .cart-total strong{font-family:"Barlow Condensed",sans-serif;font-size:38px;line-height:1;white-space:nowrap}
+  .cart-foot .note{color:var(--muted);font-size:14.5px;margin:0 0 16px}
+  .cart-foot .btn{width:100%}
+  .cart-clear{
+    display:block;margin:12px auto 0;border:0;background:transparent;cursor:pointer;
+    font:inherit;font-weight:600;font-size:15px;color:var(--muted);padding:8px 14px;min-height:40px;
+  }
+  .cart-clear:hover{color:var(--red);text-decoration:underline}
+  @media (prefers-reduced-motion:reduce){
+    .shop-card{animation:none}
+    dialog.cart-drawer[open]{animation:none}
+    .cart-fab.show{animation:none}
+    .cart-fab .count.pulse{animation:none}
+  }
+  @media (max-width:640px){
+    .shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .shop-body{padding:14px 14px 16px}
+    .shop-card h3{font-size:19px}
+    .shop-card p{font-size:14px}
+    .shop-price strong{font-size:27px}
+    .shop-price s{font-size:14px}
+    .btn-add{font-size:15px;min-height:46px;padding-inline:6px}
+    .shop-badge{font-size:11px;padding:3px 9px;top:9px;left:9px}
+    .shop-filters button{padding:9px 16px}
+    .shop-filters .cart-open{margin-left:0}
+    .cart-item img{width:58px;height:58px}
+  }
+  @media (max-width:480px){
+    html{scroll-padding-top:152px}
+    nav{flex-wrap:wrap;justify-content:center;row-gap:0}
+  }
+
+  /* ---------- Lightbox ---------- */
+  dialog.lightbox{border:0;padding:0;background:transparent;max-width:min(calc(100vw - 24px),760px);width:100%}
+  dialog.lightbox::backdrop{background:rgba(3,6,20,.88)}
+  .lightbox img{width:100%;max-height:80dvh;object-fit:contain;border-radius:14px;background:#000}
+  .lightbox p{color:#fff;text-align:center;margin:14px 8px 0;font-weight:600}
+  .lightbox form{position:absolute;top:10px;right:10px}
+  .lightbox button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);
+    font-size:20px;cursor:pointer;line-height:1;color:#111}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .btn{transition:none}
+  }
+
+  @media (max-width:1024px){
+    nav a{padding:10px 8px}
+    .bar{gap:12px}
+    .work-grid{grid-template-columns:1fr 1fr}
+    .work:first-child{grid-column:1/-1}
+    .sorteo-card{grid-template-columns:260px 1fr}
+    .sorteo-body{padding:30px}
+  }
+  @media (max-width:820px){
+    html{scroll-padding-top:128px}
+    .bar{flex-wrap:wrap;padding:10px 0 4px;row-gap:2px}
+    .logo{margin-right:auto}
+    nav{order:3;flex:1 1 100%;margin-left:0;justify-content:space-between}
+    nav a{padding:10px 6px;font-size:14.5px}
+    .sorteo{padding-top:28px}
+    .sorteo-card{grid-template-columns:1fr;margin-top:0}
+    .sorteo-card>img{aspect-ratio:16/9;width:100%}
+    .sorteo-body{padding:28px clamp(20px,5vw,34px) 32px}
+  }
+  @media (max-width:620px){
+    .work-grid{grid-template-columns:1fr}
+    .work{min-height:340px}
+    .hero-inner{padding:44px 0 52px}
+    .hero-media::after{background:linear-gradient(180deg,rgba(5,10,36,.88) 0%,rgba(5,10,36,.72) 55%,rgba(5,10,36,.88) 100%)}
+    .bar .btn{min-height:42px;padding:8px 14px;font-size:14.5px}
+    .logo img{height:38px}
+    .filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .filters button{padding-inline:10px}
+    .card figure img{aspect-ratio:4/3}
+    footer{padding-bottom:44px}
+    .foot{flex-direction:column;align-items:flex-start}
+    .foot-links{margin-left:0}
+    .foot-links a{padding-left:0}
+  }
+  @media (max-width:480px){
+    .hero-ctas,.contact-ctas{flex-direction:column;align-items:stretch}
+    .hero-ctas .btn,.contact-ctas .btn{width:100%}
+    .sorteo-body .btn{width:100%}
+    .countdown{gap:8px}
+    .countdown span{font-size:11px;letter-spacing:.06em}
+    .brands{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .card-body{padding:18px}
+    .work figcaption{padding:48px 18px 18px}
+    .contact .phone{line-height:2}
+  }
+  @media (max-width:380px){
+    .logo{padding:3px 7px}
+    .logo img{height:33px}
+    .bar .btn{padding:8px 11px;font-size:14px}
+    .bar .btn svg{width:17px;height:17px}
+    nav a{font-size:13.5px;padding-inline:3px}
+    .place{font-size:13px;letter-spacing:.1em}
+    .hero-stats{gap:10px}
+  }
+  @media (max-height:520px) and (max-width:900px){
+    .hero-inner{padding:34px 0 40px}
+    .hero h1{font-size:clamp(34px,9vh,54px)}
+    .hero p.lead{margin:14px 0 20px}
+    .hero-stats{margin-top:24px;padding-top:16px}
+  }
+
+  /* ---------- Intro / popup del logo ---------- */
+  .intro{
+    position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
+    overflow:hidden;cursor:pointer;color:#fff;text-align:center;
+    background:radial-gradient(ellipse 85% 58% at 50% 42%,#16368c 0%,#0a1c52 46%,#03061a 100%);
+    animation:introAutoHide .7s ease 3.8s forwards;
+  }
+  .intro::before{content:"";position:absolute;inset:0;
+    background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.07) 50%,transparent 62%);
+    background-size:260% 100%;animation:introSweep 2.6s ease both}
+  .intro::after{content:"";position:absolute;left:50%;bottom:-32%;width:130vmax;height:60vmax;
+    transform:translateX(-50%);border-radius:50%;pointer-events:none;
+    background:radial-gradient(ellipse at center,rgba(232,38,28,.34),transparent 62%)}
+  .intro.done{opacity:0;visibility:hidden;transform:scale(1.07);pointer-events:none;
+    transition:opacity .55s ease,transform .55s ease,visibility .55s}
+  @keyframes introAutoHide{to{opacity:0;visibility:hidden;pointer-events:none}}
+  @keyframes introSweep{from{background-position:120% 0}to{background-position:-60% 0}}
+  .intro-rings span{
+    position:absolute;left:50%;top:44%;width:min(430px,86vw);aspect-ratio:1;border-radius:50%;
+    border:2px solid rgba(255,90,81,.55);transform:translate(-50%,-50%) scale(.35);opacity:0;
+    animation:introRing 2.3s ease-out infinite;pointer-events:none}
+  .intro-rings span:nth-child(2){border-color:rgba(120,160,255,.5);animation-delay:.75s}
+  .intro-rings span:nth-child(3){border-color:rgba(255,255,255,.35);animation-delay:1.5s}
+  @keyframes introRing{
+    0%{transform:translate(-50%,-50%) scale(.35);opacity:.9}
+    100%{transform:translate(-50%,-50%) scale(2.15);opacity:0}}
+  .intro-inner{position:relative;z-index:2;width:100%;padding:28px 20px}
+  .intro-logo{
+    position:relative;overflow:hidden;background:#fff;border-radius:22px;
+    width:min(700px,92vw);margin-inline:auto;
+    padding:clamp(14px,3vw,26px) clamp(18px,4vw,36px);
+    box-shadow:0 34px 90px rgba(0,0,0,.6),0 0 70px rgba(232,38,28,.38);
+    animation:logoIn .95s cubic-bezier(.16,1.45,.3,1) both,
+              logoGlow 1.7s ease-in-out 1.05s infinite alternate}
+  .intro-logo img{width:100%}
+  .intro-logo::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.75) 50%,transparent 68%);
+    transform:translateX(-130%);animation:logoShine 1.25s ease .6s both}
+  @keyframes logoIn{
+    0%{opacity:0;transform:scale(.55) rotate(-5deg)}
+    55%{opacity:1;transform:scale(1.07) rotate(1.2deg)}
+    76%{transform:scale(.985) rotate(0deg)}
+    100%{opacity:1;transform:scale(1) rotate(0deg)}}
+  @keyframes logoGlow{
+    from{box-shadow:0 34px 90px rgba(0,0,0,.6),0 0 46px rgba(232,38,28,.3)}
+    to{box-shadow:0 34px 90px rgba(0,0,0,.6),0 0 96px rgba(232,38,28,.62)}}
+  @keyframes logoShine{to{transform:translateX(130%)}}
+  .intro-line{height:4px;width:0;margin:30px auto 0;border-radius:2px;background:var(--red);
+    animation:introLine .8s ease .75s both}
+  @keyframes introLine{to{width:min(300px,62vw)}}
+  .intro-tag{
+    font-family:"Barlow Condensed","Barlow",sans-serif;text-transform:uppercase;font-weight:700;
+    font-size:clamp(30px,6.5vw,46px);line-height:1.05;letter-spacing:.14em;margin:18px 0 0;
+    animation:introFadeUp .7s ease .85s both}
+  .intro-tag span{color:#ff5a51}
+  .intro-place{margin:10px 0 0;font-weight:700;font-size:14px;letter-spacing:.28em;
+    text-transform:uppercase;color:#aebbe0;animation:introFadeUp .7s ease 1s both}
+  @keyframes introFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .intro-eq{display:flex;align-items:flex-end;justify-content:center;gap:5px;height:46px;
+    margin-top:26px;animation:introFadeUp .6s ease 1.05s both}
+  .intro-eq span{width:5px;height:100%;border-radius:3px;background:#ff5a51;transform-origin:bottom;
+    animation:introEq .55s ease-in-out var(--d,0s) infinite alternate}
+  .intro-eq span:nth-child(odd){background:#7ea2ff}
+  @keyframes introEq{from{transform:scaleY(.18)}to{transform:scaleY(1)}}
+  .intro-progress{width:min(330px,72vw);height:4px;margin:24px auto 0;border-radius:2px;
+    background:rgba(255,255,255,.18);overflow:hidden}
+  .intro-progress span{display:block;height:100%;width:0;border-radius:2px;background:var(--red);
+    animation:introLoad 2.45s linear .15s both}
+  @keyframes introLoad{to{width:100%}}
+  .intro-skip{
+    margin-top:24px;font:inherit;font-weight:700;font-size:16px;color:#fff;cursor:pointer;
+    background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.5);
+    border-radius:999px;padding:11px 28px;min-height:48px;
+    animation:introFadeUp .6s ease 1.15s both;transition:background .15s ease,border-color .15s ease}
+  .intro-skip:hover{background:var(--red);border-color:var(--red)}
+  @media (max-height:600px){
+    .intro-logo{width:min(450px,84vw)}
+    .intro-line{margin-top:18px}
+    .intro-tag{font-size:clamp(24px,5vw,32px);margin-top:12px}
+    .intro-eq{display:none}
+    .intro-progress{margin-top:16px}
+    .intro-skip{margin-top:16px}
+  }
+  @media (prefers-reduced-motion:reduce){.intro{display:none}}
+
+  /* ---------- Botones: ajustes generales ---------- */
+  .btn{line-height:1.25;overflow-wrap:break-word}
+  .ask{
+    align-self:stretch;justify-content:center;text-align:center;
+    min-height:48px;padding:11px 16px;border:1.5px solid var(--wa);
+    border-radius:12px;line-height:1.25;
+  }
+  .ask:hover{text-decoration:none;background:color-mix(in srgb,var(--wa) 10%,transparent)}
+
+  /* ---------- Móvil: botones grandes, prolijos y sin texto cortado ---------- */
+  @media (max-width:640px){
+    html{scroll-padding-top:118px}
+
+    /* Encabezado: logo + WhatsApp en una fila, navegación completa debajo */
+    .bar{gap:10px;padding:10px 0 8px}
+    .logo{padding:4px 8px}
+    .logo img{height:40px}
+    .bar .btn{
+      min-height:48px;padding:10px 16px;font-size:15.5px;
+      border-radius:12px;white-space:nowrap;
+    }
+    nav{
+      display:grid;grid-template-columns:repeat(6,minmax(0,auto));
+      justify-content:space-between;align-items:stretch;gap:2px;
+    }
+    nav a{
+      display:inline-flex;align-items:center;justify-content:center;
+      min-height:44px;padding:8px 3px;font-size:13px;line-height:1.15;
+      text-align:center;white-space:nowrap;border-radius:9px;
+    }
+
+    /* Botones principales: ancho completo y fáciles de tocar */
+    .btn{min-height:54px;padding:14px 20px;font-size:16.5px;border-radius:14px}
+    .hero-ctas,.contact-ctas{flex-direction:column;align-items:stretch;gap:12px}
+    .hero-ctas .btn,.contact-ctas .btn,.sorteo-body .btn{width:100%}
+    .contact .phone a{padding:10px 6px;min-height:44px;display:inline-flex;align-items:center}
+    .foot-links a{min-height:44px;display:inline-flex;align-items:center}
+
+    /* Filtros de productos: grilla pareja de dos columnas */
+    .filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .filters button{
+      min-height:48px;padding:10px 12px;font-size:15px;line-height:1.2;
+      display:inline-flex;align-items:center;justify-content:center;text-align:center;
+    }
+
+    /* Tienda: filtros en grilla pareja y carrito a ancho completo */
+    .shop-filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .shop-filters button{
+      min-height:48px;padding:10px 12px;font-size:15px;line-height:1.2;
+      display:inline-flex;align-items:center;justify-content:center;text-align:center;
+    }
+    .shop-filters .cart-open{
+      grid-column:1/-1;margin-left:0;min-height:52px;font-size:16px;
+    }
+
+    /* Tienda: una tarjeta por fila, botón «Agregar» a ancho completo */
+    .shop-grid{grid-template-columns:1fr;gap:18px}
+    .shop-card figure img{aspect-ratio:16/10}
+    .shop-body{padding:18px 18px 20px}
+    .shop-card h3{font-size:24px}
+    .shop-card p{font-size:15.5px}
+    .shop-price strong{font-size:32px}
+    .btn-add{
+      min-height:54px;padding:13px 16px;font-size:16.5px;border-radius:14px;
+      line-height:1.25;white-space:nowrap;
+    }
+    .btn-add svg{width:20px;height:20px;flex:none}
+
+    /* Carrito flotante: barra completa al pie, cómoda para el pulgar */
+    .cart-fab{
+      left:16px;right:16px;justify-content:center;
+      min-height:58px;padding:13px 20px;font-size:16.5px;border-radius:16px;
+    }
+
+    /* Panel del carrito: pantalla completa y controles de 44px+ */
+    dialog.cart-drawer{width:100vw;max-width:100vw}
+    .cart-head{padding:16px 18px}
+    .cart-close{width:48px;height:48px}
+    .cart-items{padding:8px 18px}
+    .cart-foot{padding-inline:18px}
+    .cart-foot .btn{min-height:56px}
+    .cart-clear{min-height:48px;padding:10px 18px}
+    .qty button{width:44px;height:44px}
+    .qty span{min-width:34px}
+    .cart-remove{
+      min-width:44px;min-height:44px;padding:8px;
+      display:inline-flex;align-items:center;justify-content:center;
+    }
+    .cart-item-row{flex-wrap:wrap;gap:10px}
+    .cart-empty .btn{width:100%}
+
+    /* Intro y lightbox */
+    .intro-skip{min-height:54px;width:min(320px,86vw);padding:13px 24px}
+    .lightbox button{width:48px;height:48px}
+  }
+
+  @media (max-width:380px){
+    .logo img{height:36px}
+    .bar .btn{padding:10px 13px;font-size:15px;gap:7px}
+    .bar .btn svg{width:18px;height:18px}
+    nav a{font-size:12.5px;padding-inline:2px}
+    .filters button,.shop-filters button{font-size:14.5px;padding-inline:8px}
+    .btn{font-size:16px}
+    .btn-add{font-size:16px}
+  }
+</style>
+</head>
+<body>
+
+<!-- Intro con el logo -->
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Paulinho AutoSom — bienvenida">
+  <div class="intro-rings" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="intro-inner">
+    <div class="intro-logo">
+      <img src="assets/image-01.jpg" alt="Logo de Paulinho AutoSom" />
+    </div>
+    <div class="intro-line" aria-hidden="true"></div>
+    <p class="intro-tag">Todo en <span>sonido</span> automotivo</p>
+    <p class="intro-place">Rivera · Uruguay</p>
+    <div class="intro-eq" aria-hidden="true"><span style="--d:0.00s"></span><span style="--d:0.09s"></span><span style="--d:0.18s"></span><span style="--d:0.27s"></span><span style="--d:0.36s"></span><span style="--d:0.45s"></span><span style="--d:0.54s"></span><span style="--d:0.00s"></span><span style="--d:0.09s"></span><span style="--d:0.18s"></span><span style="--d:0.27s"></span><span style="--d:0.36s"></span><span style="--d:0.45s"></span><span style="--d:0.54s"></span><span style="--d:0.00s"></span><span style="--d:0.09s"></span><span style="--d:0.18s"></span><span style="--d:0.27s"></span><span style="--d:0.36s"></span><span style="--d:0.45s"></span><span style="--d:0.54s"></span><span style="--d:0.00s"></span><span style="--d:0.09s"></span><span style="--d:0.18s"></span><span style="--d:0.27s"></span></div>
+    <div class="intro-progress" aria-hidden="true"><span></span></div>
+    <button class="intro-skip" id="intro-skip" type="button">Entrar al sitio →</button>
+  </div>
+</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#inicio" aria-label="Paulinho AutoSom — inicio">
+      <img src="assets/image-01.jpg" alt="Logo de Paulinho AutoSom" />
+    </a>
+    <nav aria-label="Secciones">
+      <a href="#sorteo">Sorteo</a>
+      <a href="#productos">Productos</a>
+      <a href="#tienda">Tienda</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#marcas">Marcas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn-wa" href="https://wa.me/59898762151?text=Hola%20Paulinho%20AutoSom%2C%20quiero%20consultar%20por%20sonido%20para%20mi%20auto." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-media">
+      <img src="assets/image-02.jpg" alt="Proyecto de audio Master 1550 RMS con subwoofers Punch y potencias Stetsom armado en Paulinho AutoSom" />
+    </div>
+    <div class="wrap">
+      <div class="hero-inner">
+        <p class="place">Rivera · Uruguay</p>
+        <h1>Todo en <span class="red">sonido</span> automotivo</h1>
+        <p class="lead">Tienda y distribuidora de audio para tu auto: amplificadores, parlantes, radios, iluminación LED y proyectos a medida, con instalación en el local.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-wa" href="https://wa.me/59898762151?text=Hola%20Paulinho%20AutoSom%2C%20quiero%20consultar%20por%20sonido%20para%20mi%20auto." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41"/></svg>
+            Consultar por WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="#productos">Ver productos</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>+7.500</strong><span>seguidores en Instagram</span></div>
+          <div><strong>15</strong><span>marcas de audio</span></div>
+          <div><strong>✓</strong><span>cuenta verificada</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sorteo -->
+  <section class="sorteo" id="sorteo" aria-labelledby="sorteo-titulo">
+    <div class="wrap">
+      <article class="sorteo-card">
+        <img src="assets/image-03.jpg" alt="Gráfica del Gran Sorteo de Navidad de Paulinho AutoSom: vale de compras de $5.000" data-zoom="Gran Sorteo de Navidad — vale de $5.000" />
+        <div class="sorteo-body">
+          <span class="tag">Sorteo de Navidad</span>
+          <h2 id="sorteo-titulo">Ganate un vale de $5.000 para gastar en el local</h2>
+          <p>El sorteo se realiza el <strong>24 de diciembre de 2026 a las 10:30</strong>. Para participar, seguí los pasos indicados en la publicación de nuestro Instagram.</p>
+          <div class="countdown" id="countdown" aria-label="Cuenta regresiva para el sorteo">
+            <div><strong id="cd-d">–</strong><span>Días</span></div>
+            <div><strong id="cd-h">–</strong><span>Horas</span></div>
+            <div><strong id="cd-m">–</strong><span>Minutos</span></div>
+            <div><strong id="cd-s">–</strong><span>Segundos</span></div>
+          </div>
+          <a class="btn btn-red" href="https://www.instagram.com/paulinho_autosom" target="_blank" rel="noopener">Participar desde Instagram</a>
+          <p class="sorteo-note">Seguinos en <strong>@paulinho_autosom</strong> para ver la publicación del sorteo y los trabajos más recientes.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Productos -->
+  <section id="productos" aria-labelledby="productos-titulo">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 id="productos-titulo">Productos <span class="red">en el local</span></h2>
+        <p>Equipos de las marcas más buscadas del car audio. Consultá stock y precios por WhatsApp: te respondemos con lo que hay disponible para tu auto.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filtrar productos">
+        <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-filter="audio" aria-pressed="false">Audio</button>
+        <button type="button" data-filter="iluminacion" aria-pressed="false">Iluminación</button>
+        <button type="button" data-filter="completos" aria-pressed="false">Audios completos</button>
+      </div>
+
+      <div class="grid" id="product-grid">
+        <article class="card" data-cat="audio">
+          <figure><img src="assets/image-04.jpg" alt="Amplificadores Soundigital EVO6 400.4" loading="lazy" data-zoom="Amplificadores Soundigital" /></figure>
+          <div class="card-body">
+            <h3>Amplificadores Soundigital</h3>
+            <p>Toda la línea Soundigital, con potencias compactas y de alto rendimiento para cada tipo de proyecto.</p>
+            <a class="ask" href="https://wa.me/59898762151?text=Hola%2C%20quiero%20consultar%20por%20amplificadores%20Soundigital." target="_blank" rel="noopener">Consultar por WhatsApp →</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="audio">
+          <figure><img src="assets/image-05.jpg" alt="Parlantes medios TANCA de 6 y 8 pulgadas" loading="lazy" data-zoom="Medios TANCA 6&quot; y 8&quot;" /></figure>
+          <div class="card-body">
+            <h3>Medios TANCA 6&quot; y 8&quot;</h3>
+            <p>Parlantes medios TANCA de 6 y 8 pulgadas en stock, ideales para reforzar voces y medios en tu equipo.</p>
+            <a class="ask" href="https://wa.me/59898762151?text=Hola%2C%20quiero%20consultar%20por%20medios%20TANCA%20de%206%20y%208%20pulgadas." target="_blank" rel="noopener">Consultar por WhatsApp →</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="audio">
+          <figure><img src="assets/image-06.jpg" alt="Radios 1 Din disponibles en Paulinho AutoSom" loading="lazy" data-zoom="Radios 1 Din" /></figure>
+          <div class="card-body">
+            <h3>Radios 1 Din</h3>
+            <p>Radios 1 Din para renovar el frente de tu auto y comandar todo el equipo desde el tablero.</p>
+            <a class="ask" href="https://wa.me/59898762151?text=Hola%2C%20quiero%20consultar%20por%20radios%201%20Din." target="_blank" rel="noopener">Consultar por WhatsApp →</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="completos">
+          <figure><img src="assets/image-07.jpg" alt="Audio completo JBL Tornado con caja y parlantes" loading="lazy" data-zoom="Audio completo JBL Tornado" /></figure>
+          <div class="card-body">
+            <h3>Audio completo JBL Tornado</h3>
+            <p>Equipo completo listo para sonar: se vende con potencias o solo la caja con los parlantes, según lo que necesites.</p>
+            <a class="ask" href="https://wa.me/59898762151?text=Hola%2C%20quiero%20consultar%20por%20el%20audio%20completo%20JBL%20Tornado." target="_blank" rel="noopener">Consultar por WhatsApp →</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="completos">
+          <figure><img src="assets/image-08.jpg" alt="Caja de audio con subwoofers y drivers disponible en el local" loading="lazy" data-zoom="Cajas de audio disponibles" /></figure>
+          <div class="card-body">
+            <h3>Cajas de audio disponibles</h3>
+            <p>Cajas armadas con subwoofers, drivers y tweeters, listas para instalar. Pasá por el local o pedí fotos por WhatsApp.</p>
+            <a class="ask" href="https://wa.me/59898762151?text=Hola%2C%20quiero%20consultar%20por%20las%20cajas%20de%20audio%20disponibles." target="_blank" rel="noopener">Consultar por WhatsApp →</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="iluminacion">
+          <figure><img src="assets/image-09.jpg" alt="Kit de cinta LED neón RGB para interior del auto" loading="lazy" data-zoom="Cinta LED neón RGB" /></figure>
+          <div class="card-body">
+            <h3>Cinta LED neón e iluminación</h3>
+            <p>Kits de LED neón RGB y luz de ambiente para darle tu estilo al interior y a la caja de audio.</p>
+            <a class="ask" href="https://wa.me/59898762151?text=Hola%2C%20quiero%20consultar%20por%20cinta%20LED%20ne%C3%B3n%20e%20iluminaci%C3%B3n." target="_blank" rel="noopener">Consultar por WhatsApp →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tienda -->
+  <section class="tienda" id="tienda" aria-labelledby="tienda-titulo">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 id="tienda-titulo">Tienda <span class="red">online</span></h2>
+        <p>Armá tu pedido desde acá: agregá los productos al carrito y envialo por WhatsApp. Coordinamos el pago y la entrega con vos.</p>
+      </div>
+
+      <div class="shop-filters" id="shop-filters" role="group" aria-label="Filtrar productos de la tienda"></div>
+
+      <div class="shop-grid" id="shop-grid"></div>
+
+      <p class="shop-note">Precios de referencia en pesos uruguayos, sujetos a confirmación de stock y precio final por WhatsApp.</p>
+    </div>
+  </section>
+
+  <!-- Trabajos -->
+  <section class="trabajos" id="trabajos" aria-labelledby="trabajos-titulo">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 id="trabajos-titulo">Proyectos e <span class="red">instalaciones</span></h2>
+        <p>Armamos el sonido a la medida de tu auto: desde un equipo completo hasta el cambio de frente. Estos son trabajos reales salidos del taller.</p>
+      </div>
+      <div class="work-grid">
+        <figure class="work reveal">
+          <img src="assets/image-02.jpg" alt="Proyecto Master 1550 RMS con subwoofers Punch y potencias Stetsom" loading="lazy" data-zoom="Proyecto Master 1550 RMS" />
+          <figcaption>
+            <h3>Proyecto Master 1550 RMS</h3>
+            <p>Subwoofers Punch con potencias Stetsom y terminación capitonada con iluminación roja.</p>
+          </figcaption>
+        </figure>
+        <figure class="work reveal">
+          <img src="assets/image-10.jpg" alt="Instalación de audio con iluminación LED en la caja de una Saveiro Extreme" loading="lazy" data-zoom="Saveiro Extreme — trabajo realizado" />
+          <figcaption>
+            <h3>Saveiro Extreme</h3>
+            <p>Trabajo realizado para un cliente de Tacuarembó: caja a medida con LED RGB en la pickup.</p>
+          </figcaption>
+        </figure>
+        <figure class="work reveal">
+          <img src="assets/image-11.jpg" alt="Cambio de frente de Volkswagen Gol G6 a G7" loading="lazy" data-zoom="Cambio de frente Gol G6 a G7" />
+          <figcaption>
+            <h3>Cambio de frente Gol G6 → G7</h3>
+            <p>Actualización completa del frente para dejar tu Gol con la estética de la generación siguiente.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marcas -->
+  <section id="marcas" aria-labelledby="marcas-titulo">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 id="marcas-titulo">Marcas que <span class="red">trabajamos</span></h2>
+        <p>Como tienda y distribuidora, trabajamos con las marcas líderes del sonido automotivo de la región.</p>
+      </div>
+      <div class="brands reveal">
+        <span>Soundigital</span><span>Taramps</span><span>Stetsom</span><span>Banda</span>
+        <span>Expert</span><span>Spyder</span><span>7driver</span><span>Hardpower</span>
+        <span>Triton</span><span>Technoise</span><span>H-tech</span><span>Pioneer</span>
+        <span>TANCA</span><span>Master</span><span>JBL</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section class="contact" id="contacto" aria-labelledby="contacto-titulo">
+    <div class="wrap">
+      <h2 id="contacto-titulo">¿Querés que tu auto <span class="red">suene fuerte?</span></h2>
+      <p>Escribinos por WhatsApp y contanos qué tenés en mente: un equipo completo, mejorar lo que ya tenés o un proyecto a medida. Estamos en Rivera, Uruguay.</p>
+      <div class="contact-ctas">
+        <a class="btn btn-wa" href="https://wa.me/59898762151?text=Hola%20Paulinho%20AutoSom%2C%20quiero%20consultar%20por%20sonido%20para%20mi%20auto." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41"/></svg>
+          Escribir por WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/paulinho_autosom" target="_blank" rel="noopener">Ver Instagram</a>
+      </div>
+      <p class="phone">WhatsApp <a href="https://wa.me/59898762151" target="_blank" rel="noopener">098 762 151</a> · Instagram <a href="https://www.instagram.com/paulinho_autosom" target="_blank" rel="noopener">@paulinho_autosom</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="#inicio" aria-label="Paulinho AutoSom — volver arriba">
+      <img src="assets/image-01.jpg" alt="Logo de Paulinho AutoSom" loading="lazy" />
+    </a>
+    <p>Paulinho AutoSom · Tienda y distribuidora de sonido automotivo · Rivera, Uruguay</p>
+    <div class="foot-links">
+      <a href="https://wa.me/59898762151" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://www.instagram.com/paulinho_autosom" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+
+<!-- Carrito flotante -->
+<button class="cart-fab" id="cart-fab" type="button" aria-label="Ver carrito">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+  <span class="count" id="cart-fab-count">0</span>
+  <span id="cart-fab-total">$ 0</span>
+</button>
+
+<!-- Panel del carrito -->
+<dialog class="cart-drawer" id="cart-drawer" aria-label="Tu carrito">
+  <div class="cart-inner">
+    <div class="cart-head">
+      <h3>Tu carrito</h3>
+      <form method="dialog"><button class="cart-close" aria-label="Cerrar carrito">✕</button></form>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-foot" id="cart-foot">
+      <div class="cart-total"><span>Total</span><strong id="cart-total">$ 0</strong></div>
+      <p class="note">El pedido se envía por WhatsApp: ahí coordinamos pago, entrega e instalación.</p>
+      <a class="btn btn-wa" id="cart-checkout" href="https://wa.me/59898762151" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41"/></svg>
+        Enviar pedido por WhatsApp
+      </a>
+      <button class="cart-clear" id="cart-clear" type="button">Vaciar carrito</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="lightbox" id="lightbox" aria-label="Foto ampliada">
+  <form method="dialog"><button aria-label="Cerrar">✕</button></form>
+  <img id="lightbox-img" src="assets/image-02.jpg" alt="" />
+  <p id="lightbox-cap"></p>
+</dialog>
+
+<script>
+(function(){
+
+  // Intro con el logo: se cierra sola, con clic o con Escape
+  var intro = document.getElementById("intro");
+  if(intro){
+    if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      intro.remove();
+    } else {
+      document.body.style.overflow = "hidden";
+      var introClosed = false;
+      var closeIntro = function(){
+        if(introClosed) return;
+        introClosed = true;
+        intro.classList.add("done");
+        document.body.style.overflow = "";
+        setTimeout(function(){ intro.remove(); }, 700);
+      };
+      setTimeout(closeIntro, 2650);
+      intro.addEventListener("click", closeIntro);
+      document.addEventListener("keydown", function(e){
+        if(e.key === "Escape") closeIntro();
+      });
+    }
+  }
+  // Cuenta regresiva al sorteo: 24/12/2026 10:30 (Uruguay, UTC-3)
+  var target = new Date("2026-12-24T10:30:00-03:00").getTime();
+  var d=document.getElementById("cd-d"), h=document.getElementById("cd-h"),
+      m=document.getElementById("cd-m"), s=document.getElementById("cd-s");
+  function pad(n){ return (n<10?"0":"")+n; }
+  function tick(){
+    var diff = target - Date.now();
+    if(diff <= 0){
+      d.textContent="0"; h.textContent="00"; m.textContent="00"; s.textContent="00";
+      return;
+    }
+    d.textContent = Math.floor(diff/86400000);
+    h.textContent = pad(Math.floor(diff/3600000)%24);
+    m.textContent = pad(Math.floor(diff/60000)%60);
+    s.textContent = pad(Math.floor(diff/1000)%60);
+    setTimeout(tick, 1000);
+  }
+  tick();
+
+  // Filtros de productos
+  var buttons = document.querySelectorAll(".filters button");
+  var cards = document.querySelectorAll("#product-grid .card");
+  buttons.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      buttons.forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      var f = btn.getAttribute("data-filter");
+      cards.forEach(function(card){
+        card.hidden = !(f==="todos" || card.getAttribute("data-cat")===f);
+      });
+    });
+  });
+
+  // Lightbox
+  var dlg = document.getElementById("lightbox");
+  var dlgImg = document.getElementById("lightbox-img");
+  var dlgCap = document.getElementById("lightbox-cap");
+  document.querySelectorAll("[data-zoom]").forEach(function(img){
+    img.addEventListener("click", function(){
+      dlgImg.src = img.src;
+      dlgImg.alt = img.alt;
+      dlgCap.textContent = img.getAttribute("data-zoom");
+      if(dlg.showModal) dlg.showModal();
+    });
+  });
+  dlg.addEventListener("click", function(e){
+    if(e.target === dlg) dlg.close();
+  });
+
+  // Aparición suave al hacer scroll
+  var items = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, {threshold:.12});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add("in"); });
+  }
+})();
+</script>
+
+<script>
+/* =====================================================================
+   TIENDA — DATOS DE PRODUCTOS (lista única, fácil de reemplazar)
+   Cuando se conecte el admin real, estos datos van a venir de ahí:
+   alcanza con reemplazar TIENDA_CATEGORIAS y TIENDA_PRODUCTOS por la
+   respuesta del admin, manteniendo los mismos campos.
+   Campos de cada producto:
+     id          identificador único
+     nombre      nombre del producto
+     marca       marca (Soundigital, Taramps, Stetsom, Banda, Expert,
+                 Spyder, 7driver, Hardpower, Triton, Technoise, H-tech,
+                 Pioneer, TANCA, Master, JBL)
+     categoria   id de una categoría de TIENDA_CATEGORIAS
+     precio      precio en pesos uruguayos (sin puntos ni signo $)
+     precioAntes precio anterior opcional, para mostrar oferta (o null)
+     foto        ruta de la foto dentro de assets/
+     descripcion texto corto
+     etiqueta    texto opcional sobre la foto ("Oferta", "Nuevo", ...)
+     etiquetaTipo color de la etiqueta: "oferta" | "nuevo" | "top"
+   ===================================================================== */
+var TIENDA_CATEGORIAS = [
+  { id: "todos",          nombre: "Todos" },
+  { id: "amplificadores", nombre: "Amplificadores" },
+  { id: "parlantes",      nombre: "Parlantes y medios" },
+  { id: "radios",         nombre: "Radios" },
+  { id: "completos",      nombre: "Audios completos" },
+  { id: "iluminacion",    nombre: "Iluminación" }
+];
+
+var TIENDA_PRODUCTOS = [
+  { id: "amp-soundigital-evo6", nombre: "Amplificador Soundigital EVO6 400.4", marca: "Soundigital",
+    categoria: "amplificadores", precio: 6490, precioAntes: 7990,
+    foto: "assets/image-04.jpg",
+    descripcion: "Potencia compacta de 4 canales para parlantes, medios y drivers.",
+    etiqueta: "Oferta", etiquetaTipo: "oferta" },
+  { id: "medios-tanca-6", nombre: "Medios TANCA 6″ (par)", marca: "TANCA",
+    categoria: "parlantes", precio: 3290, precioAntes: null,
+    foto: "assets/image-05.jpg",
+    descripcion: "Par de medios de 6 pulgadas para reforzar voces en tu equipo.",
+    etiqueta: null, etiquetaTipo: null },
+  { id: "medios-tanca-8", nombre: "Medios TANCA 8″ (par)", marca: "TANCA",
+    categoria: "parlantes", precio: 4190, precioAntes: null,
+    foto: "assets/image-05.jpg",
+    descripcion: "Par de medios de 8 pulgadas: más cuerpo y más volumen.",
+    etiqueta: "Nuevo", etiquetaTipo: "nuevo" },
+  { id: "radio-1din-bluetooth", nombre: "Radio 1 Din Bluetooth", marca: "Pioneer",
+    categoria: "radios", precio: 2990, precioAntes: null,
+    foto: "assets/image-06.jpg",
+    descripcion: "Radio 1 Din con Bluetooth, USB y salida para potencia.",
+    etiqueta: null, etiquetaTipo: null },
+  { id: "audio-jbl-tornado", nombre: "Audio completo JBL Tornado", marca: "JBL",
+    categoria: "completos", precio: 24990, precioAntes: 29990,
+    foto: "assets/image-07.jpg",
+    descripcion: "Equipo completo con caja y parlantes, listo para sonar.",
+    etiqueta: "Oferta", etiquetaTipo: "oferta" },
+  { id: "caja-subwoofer-drivers", nombre: "Caja de audio con subwoofer y drivers", marca: "Master",
+    categoria: "completos", precio: 18490, precioAntes: null,
+    foto: "assets/image-08.jpg",
+    descripcion: "Caja armada con subwoofer, drivers y tweeters, lista para instalar.",
+    etiqueta: null, etiquetaTipo: null },
+  { id: "kit-master-1550", nombre: "Proyecto Master 1550 RMS a medida", marca: "Master",
+    categoria: "completos", precio: 39990, precioAntes: null,
+    foto: "assets/image-02.jpg",
+    descripcion: "Subwoofers Punch con potencias Stetsom y terminación capitonada con LED.",
+    etiqueta: "A medida", etiquetaTipo: "top" },
+  { id: "cinta-led-neon-rgb", nombre: "Kit cinta LED neón RGB", marca: "H-tech",
+    categoria: "iluminacion", precio: 1490, precioAntes: null,
+    foto: "assets/image-09.jpg",
+    descripcion: "Luz de ambiente RGB para el interior y la caja de audio, con control.",
+    etiqueta: "Más vendido", etiquetaTipo: "top" },
+  { id: "led-caja-pickup", nombre: "Iluminación LED para caja de pickup", marca: "H-tech",
+    categoria: "iluminacion", precio: 2790, precioAntes: null,
+    foto: "assets/image-10.jpg",
+    descripcion: "Kit LED RGB para la caja de tu pickup, como el de la Saveiro Extreme.",
+    etiqueta: null, etiquetaTipo: null }
+];
+
+(function(){
+  var WHATSAPP = "59898762151";
+  var grid = document.getElementById("shop-grid");
+  var filtersEl = document.getElementById("shop-filters");
+  var fab = document.getElementById("cart-fab");
+  var fabCount = document.getElementById("cart-fab-count");
+  var fabTotal = document.getElementById("cart-fab-total");
+  var drawer = document.getElementById("cart-drawer");
+  var itemsEl = document.getElementById("cart-items");
+  var footEl = document.getElementById("cart-foot");
+  var totalEl = document.getElementById("cart-total");
+  var checkoutEl = document.getElementById("cart-checkout");
+  if(!grid || !filtersEl || !drawer) return;
+
+  var carrito = {}; // id -> cantidad
+  var filtroActivo = "todos";
+
+  function precio(n){
+    return "$ " + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  }
+  function esc(t){
+    return String(t == null ? "" : t)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  function producto(id){
+    for(var i = 0; i < TIENDA_PRODUCTOS.length; i++){
+      if(TIENDA_PRODUCTOS[i].id === id) return TIENDA_PRODUCTOS[i];
+    }
+    return null;
+  }
+  function totales(){
+    var cantidad = 0, total = 0;
+    Object.keys(carrito).forEach(function(id){
+      var p = producto(id);
+      if(!p) return;
+      cantidad += carrito[id];
+      total += p.precio * carrito[id];
+    });
+    return { cantidad: cantidad, total: total };
+  }
+
+  /* ---- Filtros por categoría + botón de carrito ---- */
+  TIENDA_CATEGORIAS.forEach(function(cat){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = cat.nombre;
+    b.setAttribute("data-cat", cat.id);
+    b.setAttribute("aria-pressed", cat.id === filtroActivo ? "true" : "false");
+    b.addEventListener("click", function(){
+      filtroActivo = cat.id;
+      filtersEl.querySelectorAll("button[data-cat]").forEach(function(x){
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      renderGrid();
+    });
+    filtersEl.appendChild(b);
+  });
+  var cartBtn = document.createElement("button");
+  cartBtn.type = "button";
+  cartBtn.className = "cart-open";
+  cartBtn.innerHTML =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>' +
+    'Carrito <span class="count" id="shop-cart-count">0</span>';
+  cartBtn.addEventListener("click", abrirCarrito);
+  filtersEl.appendChild(cartBtn);
+  var shopCount = cartBtn.querySelector(".count");
+
+  /* ---- Grilla de productos ---- */
+  var cartIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>';
+
+  function renderGrid(){
+    var lista = TIENDA_PRODUCTOS.filter(function(p){
+      return filtroActivo === "todos" || p.categoria === filtroActivo;
+    });
+    grid.innerHTML = lista.map(function(p, i){
+      var badge = p.etiqueta
+        ? '<span class="shop-badge ' + esc(p.etiquetaTipo || "oferta") + '">' + esc(p.etiqueta) + '</span>'
+        : "";
+      var antes = p.precioAntes ? "<s>" + precio(p.precioAntes) + "</s>" : "";
+      return '<article class="shop-card" style="animation-delay:' + Math.min(i * 60, 360) + 'ms">' +
+        "<figure>" +
+          '<img src="' + esc(p.foto) + '" alt="' + esc(p.nombre) + '" loading="lazy" data-zoom="' + esc(p.nombre) + '" />' +
+          badge +
+        "</figure>" +
+        '<div class="shop-body">' +
+          '<span class="shop-brand">' + esc(p.marca) + "</span>" +
+          "<h3>" + esc(p.nombre) + "</h3>" +
+          "<p>" + esc(p.descripcion) + "</p>" +
+          '<div class="shop-price"><strong>' + precio(p.precio) + "</strong>" + antes + "</div>" +
+          '<button class="btn-add" type="button" data-add="' + esc(p.id) + '">' + cartIcon + "Agregar al carrito</button>" +
+        "</div>" +
+      "</article>";
+    }).join("");
+
+    // Ampliar foto con el mismo lightbox del sitio
+    var dlg = document.getElementById("lightbox");
+    var dlgImg = document.getElementById("lightbox-img");
+    var dlgCap = document.getElementById("lightbox-cap");
+    if(dlg && dlgImg && dlgCap){
+      grid.querySelectorAll("[data-zoom]").forEach(function(img){
+        img.addEventListener("click", function(){
+          dlgImg.src = img.src;
+          dlgImg.alt = img.alt;
+          dlgCap.textContent = img.getAttribute("data-zoom");
+          if(dlg.showModal) dlg.showModal();
+        });
+      });
+    }
+  }
+
+  grid.addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest("[data-add]") : null;
+    if(!btn) return;
+    var id = btn.getAttribute("data-add");
+    carrito[id] = (carrito[id] || 0) + 1;
+    renderCarrito();
+    fabCount.classList.remove("pulse");
+    void fabCount.offsetWidth;
+    fabCount.classList.add("pulse");
+    var original = btn.innerHTML;
+    btn.classList.add("added");
+    btn.textContent = "Agregado ✓";
+    setTimeout(function(){
+      btn.classList.remove("added");
+      btn.innerHTML = original;
+    }, 1200);
+  });
+
+  /* ---- Carrito ---- */
+  function abrirCarrito(){
+    renderCarrito();
+    if(drawer.showModal && !drawer.open) drawer.showModal();
+  }
+  fab.addEventListener("click", abrirCarrito);
+  drawer.addEventListener("click", function(e){
+    if(e.target === drawer) drawer.close();
+  });
+  document.getElementById("cart-clear").addEventListener("click", function(){
+    carrito = {};
+    renderCarrito();
+  });
+
+  itemsEl.addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest("[data-act]") : null;
+    if(!btn) return;
+    var id = btn.getAttribute("data-id");
+    var act = btn.getAttribute("data-act");
+    if(act === "mas") carrito[id] = (carrito[id] || 0) + 1;
+    if(act === "menos"){
+      carrito[id] = (carrito[id] || 0) - 1;
+      if(carrito[id] <= 0) delete carrito[id];
+    }
+    if(act === "quitar") delete carrito[id];
+    renderCarrito();
+  });
+
+  function renderCarrito(){
+    var t = totales();
+    fabCount.textContent = t.cantidad;
+    shopCount.textContent = t.cantidad;
+    fabTotal.textContent = precio(t.total);
+    fab.classList.toggle("show", t.cantidad > 0);
+    fab.setAttribute("aria-label", "Ver carrito, " + t.cantidad + (t.cantidad === 1 ? " producto" : " productos") + ", total " + precio(t.total));
+
+    var ids = Object.keys(carrito);
+    if(ids.length === 0){
+      itemsEl.innerHTML =
+        '<div class="cart-empty"><p>Tu carrito está vacío.</p>' +
+        '<a class="btn btn-red" href="#tienda" id="cart-empty-go">Ver productos</a></div>';
+      footEl.style.display = "none";
+      var go = document.getElementById("cart-empty-go");
+      if(go) go.addEventListener("click", function(){ drawer.close(); });
+      return;
+    }
+    footEl.style.display = "";
+    itemsEl.innerHTML = ids.map(function(id){
+      var p = producto(id);
+      var cant = carrito[id];
+      return '<div class="cart-item">' +
+        '<img src="' + esc(p.foto) + '" alt="' + esc(p.nombre) + '" />' +
+        '<div class="cart-item-info">' +
+          "<h4>" + esc(p.nombre) + "</h4>" +
+          '<p class="unit">' + precio(p.precio) + " c/u</p>" +
+          '<div class="cart-item-row">' +
+            '<span class="qty">' +
+              '<button type="button" data-act="menos" data-id="' + esc(id) + '" aria-label="Quitar uno de ' + esc(p.nombre) + '">−</button>' +
+              "<span>" + cant + "</span>" +
+              '<button type="button" data-act="mas" data-id="' + esc(id) + '" aria-label="Agregar uno más de ' + esc(p.nombre) + '">+</button>' +
+            "</span>" +
+            '<span class="line-total">' + precio(p.precio * cant) + "</span>" +
+          "</div>" +
+        "</div>" +
+        '<button class="cart-remove" type="button" data-act="quitar" data-id="' + esc(id) + '" aria-label="Quitar ' + esc(p.nombre) + ' del carrito">✕</button>' +
+      "</div>";
+    }).join("");
+
+    totalEl.textContent = precio(t.total);
+    var lineas = ids.map(function(id){
+      var p = producto(id);
+      return "• " + p.nombre + " x" + carrito[id] + " — " + precio(p.precio * carrito[id]);
+    });
+    var mensaje = "Hola Paulinho AutoSom, quiero hacer este pedido desde la tienda:\n" +
+      lineas.join("\n") + "\nTotal: " + precio(t.total);
+    checkoutEl.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(mensaje);
+  }
+
+  renderGrid();
+  renderCarrito();
+})();
+</script>
+</body>
+</html>
